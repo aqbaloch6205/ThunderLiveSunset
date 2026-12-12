@@ -1,9 +1,13 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
   <uses-feature android:name="android.software.live_wallpaper"/>
   <application android:label="Thunder Sunset" android:allowBackup="false">
-    <activity android:name=".DemoActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
-      <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
-    </activity>
+    <!-- debug only, NO launcher icon (a live wallpaper must not show on the home screen / app drawer):
+         adb shell am start -n com.thunder.live.sunset/.DemoActivity -->
+    <activity android:name=".DemoActivity" android:exported="true" android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen"/>
+    <!-- lets Thunder Styles play this wallpaper inside its own preview (see PreviewService) -->
+    <service android:name=".PreviewService" android:exported="true">
+      <intent-filter><action android:name="com.thunder.live.PREVIEW"/></intent-filter>
+    </service>
     <service android:name=".SunsetService" android:label="@string/live_label" android:exported="true" android:permission="android.permission.BIND_WALLPAPER">
       <intent-filter><action android:name="android.service.wallpaper.WallpaperService"/></intent-filter>
       <meta-data android:name="android.service.wallpaper" android:resource="@xml/wallpaper"/>
