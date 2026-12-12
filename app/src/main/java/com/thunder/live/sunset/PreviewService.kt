@@ -18,7 +18,7 @@ import android.view.View
 
 /**
  * Preview contract for Thunder Styles ("com.thunder.live.PREVIEW"): Styles sends ATTACH (host token, size, display) and gets
- * a SurfacePackage with the live scene back, so the scene plays inside Styles' own preview. STATE = 0 Home, 1 Lock, 2 AOD.
+ * a SurfacePackage with the live scene back, so the scene plays inside Styles' own preview. STATE = 0 Home, 1 Lock, 2 AOD; AOD_MODE = 0 Normal AOD, 1 Full-screen AOD.
  * Every Thunder live wallpaper can copy this file and only change what it draws.
  */
 class PreviewService : Service() {
@@ -29,6 +29,7 @@ class PreviewService : Service() {
         when (m.what) {
             ATTACH -> attach(m)
             STATE -> scene.target = m.arg1.coerceIn(0, 2).toFloat()
+            AOD_MODE -> scene.fullTarget = m.arg1.coerceIn(0, 1).toFloat()
             DETACH -> release()
         }
         true
@@ -83,6 +84,7 @@ class PreviewService : Service() {
         const val ATTACH = 1
         const val STATE = 2
         const val DETACH = 3
+        const val AOD_MODE = 4   // arg1: 0 Normal AOD, 1 Full-screen AOD
         const val PACKAGE = 10
     }
 }
