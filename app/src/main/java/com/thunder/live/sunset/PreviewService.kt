@@ -4,7 +4,6 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
-import android.graphics.PixelFormat
 import android.hardware.display.DisplayManager
 import android.os.Bundle
 import android.os.Handler
@@ -16,7 +15,6 @@ import android.os.SystemClock
 import android.view.Display
 import android.view.SurfaceControlViewHost
 import android.view.View
-import android.view.WindowManager
 
 /**
  * Preview contract for Thunder Styles ("com.thunder.live.PREVIEW"): Styles sends ATTACH (host token, size, display) and gets
@@ -66,12 +64,7 @@ class PreviewService : Service() {
                 }
             }
             val v = SurfaceControlViewHost(ctx, display, token)
-            // not touchable: touches fall through to Styles' own preview (tap to hide the panel)
-            v.setView(view, WindowManager.LayoutParams(
-                w, h, WindowManager.LayoutParams.TYPE_APPLICATION,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE,
-                PixelFormat.TRANSLUCENT
-            ))
+            v.setView(view, w, h)
             host = v
             val r = Message.obtain(null, PACKAGE)
             r.data = Bundle().apply { putParcelable("pkg", v.surfacePackage) }
