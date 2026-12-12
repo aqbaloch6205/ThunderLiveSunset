@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_label">Sunset</string>
+    <string name="live_author">Thunder OS</string>
+    <string name="live_description">A JF-17 crossing a sunset sky. Moves with Home, Lock screen and AOD.</string>
+</resources>

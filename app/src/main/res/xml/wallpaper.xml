@@ -1,1 +1,4 @@
-<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"/>
+<wallpaper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:thumbnail="@drawable/sunset_thumb"
+    android:author="@string/live_author"
+    android:description="@string/live_description" />
